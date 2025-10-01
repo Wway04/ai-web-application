@@ -43,16 +43,16 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     const pathname = usePathname();
-    const breadcrumbItems = pathname.split("/").filter(Boolean);
+    const isAuthPage = pathname?.startsWith("/login");
 
     return (
         <html lang="en" suppressHydrationWarning>
             <body
                 className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-                {breadcrumbItems[0] === "login" ? (
-                    <>{children}</>
-                ) : (
-                    <Providers>
+                <Providers>
+                    {isAuthPage ? (
+                        <>{children}</>
+                    ) : (
                         <SidebarProvider>
                             <AppSidebar />
                             <SidebarInset>
@@ -60,8 +60,8 @@ export default function RootLayout({
                                 {children}
                             </SidebarInset>
                         </SidebarProvider>
-                    </Providers>
-                )}
+                    )}
+                </Providers>
             </body>
         </html>
     );
