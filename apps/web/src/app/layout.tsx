@@ -1,3 +1,4 @@
+"use client";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../index.css";
@@ -19,6 +20,7 @@ import {
     SidebarProvider,
     SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { usePathname } from "next/navigation";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -30,29 +32,36 @@ const geistMono = Geist_Mono({
     subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-    title: "AI-Web-Application",
-    description: "AI-Web-Application",
-};
+// export const metadata: Metadata = {
+//     title: "AI-Web-Application",
+//     description: "AI-Web-Application",
+// };
 
 export default function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const pathname = usePathname();
+    const breadcrumbItems = pathname.split("/").filter(Boolean);
+
     return (
         <html lang="en" suppressHydrationWarning>
             <body
                 className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-                <Providers>
-                    <SidebarProvider>
-                        <AppSidebar />
-                        <SidebarInset>
-                            <Header />
-                            {children}
-                        </SidebarInset>
-                    </SidebarProvider>
-                </Providers>
+                {breadcrumbItems[0] === "login" ? (
+                    <>{children}</>
+                ) : (
+                    <Providers>
+                        <SidebarProvider>
+                            <AppSidebar />
+                            <SidebarInset>
+                                <Header />
+                                {children}
+                            </SidebarInset>
+                        </SidebarProvider>
+                    </Providers>
+                )}
             </body>
         </html>
     );
